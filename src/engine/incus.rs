@@ -85,9 +85,12 @@ impl EngineIncus {
 
         if let Some(from) = &self.copy {
             run_fun!($incus copy -q $from $name)?;
-            let storages = run_fun!($incus config device list $name)?;
-            for storage in storages.trim_end().lines() {
-                run_fun!($incus config device rm -q $name $storage)?;
+            let instance = run_fun!($incus query /1.0/instances/$name)?;
+            let instance: serde_json::Value = serde_json::from_str(&instance)?;
+            if let Some(devices) = instance["devices"].as_object() {
+                for device in devices.keys() {
+                    run_fun!($incus config device rm -q $name $device)?;
+                }
             }
         } else {
             run_fun!($incus init -q images:$image $name)?;
