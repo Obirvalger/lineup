@@ -8,7 +8,7 @@ anyhow = "1.0.100"
 clap = { version = "4.5.56", features = ["cargo", "derive"] }
 clap_complete = "4.5.65"
 clap_derive = "4.5.55"
-cmd_lib = "2.0.0"
+cmd_lib = "2.0.1"
 csv = "1.4.0"
 env_logger = "0.11.8"
 file-lock = "2.1.11"
