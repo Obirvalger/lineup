@@ -9,6 +9,15 @@ toolchain = "1.56"
 command = "cargo"
 args = ["build"]
 
+[tasks.build-docker]
+script = [
+	"docker build -t lineup-builder .",
+	"docker run --name lineup-builder lineup-builder",
+	"docker cp lineup-builder:/usr/src/lineup/target/release/lineup .",
+	"docker rm -f lineup-builder",
+	"docker rmi -f lineup-builder",
+]
+
 [tasks.default]
 clear = true
 dependencies = [
@@ -31,6 +40,9 @@ alias = "format"
 
 [tasks.b]
 alias = "build"
+
+[tasks.bd]
+alias = "build-docker"
 
 [tasks.r]
 alias = "build-release"
