@@ -248,9 +248,8 @@ impl EngineIncus {
             let err = "incus get id failed";
             let incus = self.incus_bin.to_string();
 
-            let id = format!("echo $(id -g {0}):$(id -u {0})", user);
-            let uid_gid = run_fun!($incus exec $name --user 65534 -- sh -c $id).expect(err);
-            let (uid, gid) = uid_gid.split_once(':').expect(err);
+            let uid = run_fun!($incus exec $name --user 65534 -- id -u -- $user).expect(err);
+            let gid = run_fun!($incus exec $name --user 65534 -- id -g -- $user).expect(err);
             cmd.arg("--user");
             cmd.arg(uid);
             cmd.arg("--group");
