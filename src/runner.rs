@@ -341,9 +341,6 @@ impl Runner {
 
                 let mut task_filter = self.task_filter.to_owned();
                 task_filter.taskset_enter(name);
-                if task_filter.skipped_history(&history) {
-                    return Ok(());
-                }
 
                 let taskset_elem =
                     self.taskset.get(name).ok_or(Error::BadTaskInTaskset(name.to_string()))?;
@@ -355,16 +352,6 @@ impl Runner {
                     .collect::<Vec<_>>();
                 let task = &taskset_elem.task;
 
-                let env = Env {
-                    dir: &self.dir,
-                    storages: &self.storages,
-                    tasklines: &self.tasklines,
-                    workers: &provide_workers,
-                    task_filter: &task_filter,
-                    history: &history,
-                    completed_tasks_file: &self.completed_tasks_file,
-                };
-
                 self.workers.par_iter().try_for_each(|worker| -> Result<()> {
                     if workers_by_task
                         .get(name)
@@ -372,6 +359,22 @@ impl Runner {
                         .unwrap_or_default()
                         .contains(&worker.name())
                     {
+                        let mut history = history.to_owned();
+                        history.push_worker(&worker.name());
+                        if task_filter.skipped_history(&history) {
+                            return Ok(());
+                        }
+
+                        let env = Env {
+                            dir: &self.dir,
+                            storages: &self.storages,
+                            tasklines: &self.tasklines,
+                            workers: &provide_workers,
+                            task_filter: &task_filter,
+                            history: &history,
+                            completed_tasks_file: &self.completed_tasks_file,
+                        };
+
                         let mut context = context.to_owned();
                         context.insert("worker", &worker.name());
                         let result =

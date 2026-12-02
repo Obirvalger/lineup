@@ -10,6 +10,7 @@ enum HistoryElem {
     Taskset(String),
     Taskline(String),
     TasklineEntry(usize),
+    Worker(String),
 }
 
 #[derive(Clone, Debug, Deserialize, Serialize, PartialEq, Eq, PartialOrd, Ord)]
@@ -33,6 +34,10 @@ impl History {
 
     pub fn push_taskline_entry(&mut self, number: usize) {
         self.history.push(HistoryElem::TasklineEntry(number));
+    }
+
+    pub fn push_worker<S: AsRef<str>>(&mut self, name: S) {
+        self.history.push(HistoryElem::Worker(name.as_ref().to_string()));
     }
 
     pub fn write(&self, file: &Option<Arc<Mutex<File>>>) {
