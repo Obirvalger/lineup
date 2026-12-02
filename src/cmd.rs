@@ -98,9 +98,12 @@ impl Cmd {
 
             let output =
                 output.with_context(|| format!("failed to collect output from {program:?}"))?;
-            written.with_context(|| {
-                format!("failed to send {stdin_len} bytes to stdin of {program:?}")
-            })?;
+            match written {
+                Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => {}
+                result => result.with_context(|| {
+                    format!("failed to send {stdin_len} bytes to stdin of {program:?}")
+                })?,
+            }
             Ok(CmdOut::new(output))
         })
     }
