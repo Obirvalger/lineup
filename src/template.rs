@@ -623,7 +623,7 @@ mod tests {
     fn filter_quote_in_quotation_marks() -> Result<()> {
         let map = HashMap::new();
         for s in ["$HOME", "one two", r#"q"q"#, "`date`", "echo 1 | cat"] {
-            assert_eq!(quote(&to_value(&s)?, &map)?, to_value(format!("'{}'", s))?);
+            assert_eq!(quote(&to_value(s)?, &map)?, to_value(format!("'{}'", s))?);
         }
 
         Ok(())

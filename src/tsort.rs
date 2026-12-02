@@ -26,7 +26,7 @@ pub fn tsort<T: ToString, R: ToString, S: AsRef<str>>(
             nodes.remove(node);
         }
 
-        for (_, edges) in nodes.iter_mut() {
+        for edges in nodes.values_mut() {
             for node in layer.iter() {
                 edges.remove(node);
             }

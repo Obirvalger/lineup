@@ -56,8 +56,8 @@ impl EngineIncus {
 
         let mut options = vec!["-q".to_string()];
 
-        options.push(format!("ipv4.address={}", &self.address));
-        options.push(format!("ipv4.nat={}", &self.nat));
+        options.push(format!("ipv4.address={}", self.address));
+        options.push(format!("ipv4.nat={}", self.nat));
 
         run_fun!($incus network create $name $[options])?;
 

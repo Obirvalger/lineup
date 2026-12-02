@@ -56,7 +56,7 @@ impl EngineSsh {
 
     fn full_host(&self) -> String {
         if let Some(user) = &self.user {
-            format!("{}@{}", user, &self.host)
+            format!("{}@{}", user, self.host)
         } else {
             self.host.to_owned()
         }

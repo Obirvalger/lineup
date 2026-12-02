@@ -72,7 +72,7 @@ impl Kind {
                 };
                 match value {
                     Value::String(s) => serde_json::from_str(&s)
-                        .with_context(|| format!("failed to parse json variable `{}`", &name))?,
+                        .with_context(|| format!("failed to parse json variable `{}`", name))?,
                     _ => bail!(Error::WrongVarType(name.to_string(), "string".to_string())),
                 }
             }
@@ -84,7 +84,7 @@ impl Kind {
                 };
                 match value {
                     Value::String(s) => serde_yaml::from_str(&s)
-                        .with_context(|| format!("failed to parse yaml variable `{}`", &name))?,
+                        .with_context(|| format!("failed to parse yaml variable `{}`", name))?,
                     _ => bail!(Error::WrongVarType(name.to_string(), "string".to_string())),
                 }
             }
@@ -459,7 +459,7 @@ impl Maps {
         let mut context = self.context;
 
         for vars in self.maps {
-            let vars = vars.render(&context, format!("ExtVars::vars in {}", &self.place))?;
+            let vars = vars.render(&context, format!("ExtVars::vars in {}", self.place))?;
             context.extend(vars.context()?);
             new_vars.extend(vars);
         }

@@ -45,10 +45,10 @@ impl History {
             let mut file = file.lock().unwrap();
             if let Ok(json_history) = serde_json::to_string(&self.history) {
                 if file.write_all(format!("{}\n", json_history).as_bytes()).is_err() {
-                    warn!("Failed to write task history: {}", &json_history);
+                    warn!("Failed to write task history: {}", json_history);
                 }
             } else {
-                warn!("Failed to json encode task history: {:?}", &self.history);
+                warn!("Failed to json encode task history: {:?}", self.history);
             }
         }
     }

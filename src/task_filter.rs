@@ -123,7 +123,7 @@ impl TaskFilter {
                 if let Ok(history) = serde_json::from_str(&line) {
                     skip_history.insert(history);
                 } else {
-                    warn!("Failed to parse history line: {}", &line);
+                    warn!("Failed to parse history line: {}", line);
                 }
             } else {
                 warn!("Failed to read history line");

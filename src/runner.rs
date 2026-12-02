@@ -147,14 +147,14 @@ impl Runner {
         let manifest_path = Path::new(manifest_path.as_ref());
         let dir = manifest_path
             .canonicalize()
-            .with_context(|| format!("Failed to find manifest `{}`", &manifest_path.display()))?
+            .with_context(|| format!("Failed to find manifest `{}`", manifest_path.display()))?
             .parent()
             .ok_or_else(|| Error::BadManifest(manifest_path.to_owned()))?
             .to_owned();
         let manifest_str = fs::read_to_string(manifest_path)
-            .with_context(|| format!("Failed to read manifest `{}`", &manifest_path.display()))?;
+            .with_context(|| format!("Failed to read manifest `{}`", manifest_path.display()))?;
         let manifest: Manifest = toml::from_str(&manifest_str)
-            .with_context(|| format!("Failed to parse manifest `{}`", &manifest_path.display()))?;
+            .with_context(|| format!("Failed to parse manifest `{}`", manifest_path.display()))?;
 
         let defaults = &manifest.default;
 
@@ -360,7 +360,7 @@ impl Runner {
                         .contains(&worker.name())
                     {
                         let mut history = history.to_owned();
-                        history.push_worker(&worker.name());
+                        history.push_worker(worker.name());
                         if task_filter.skipped_history(&history) {
                             return Ok(());
                         }

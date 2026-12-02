@@ -207,10 +207,10 @@ impl Config {
     pub fn new() -> Result<Config> {
         let config_path = config_dir().join("config.toml");
         let config_str = &fs::read_to_string(&config_path)
-            .with_context(|| format!("Failed to read config `{}`", &config_path.display()))?;
+            .with_context(|| format!("Failed to read config `{}`", config_path.display()))?;
 
         let config: Config = toml::from_str(config_str)
-            .with_context(|| format!("Failed to parse config `{}`", &config_path.display()))?;
+            .with_context(|| format!("Failed to parse config `{}`", config_path.display()))?;
 
         Ok(config)
     }

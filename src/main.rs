@@ -86,7 +86,7 @@ fn resume_completed_tasks<P: AsRef<Path>>(resume: bool, manifest: P) -> Result<O
     let manifest = manifest.as_ref();
     let lineup_dir = manifest
         .canonicalize()
-        .with_context(|| format!("Failed to find manifest `{}`", &manifest.display()))?
+        .with_context(|| format!("Failed to find manifest `{}`", manifest.display()))?
         .parent()
         .ok_or_else(|| Error::BadManifest(manifest.to_owned()))?
         .join(".lineup");

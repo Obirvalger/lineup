@@ -179,7 +179,7 @@ impl Task {
                                 info!(
                                     "Run task `{}` (item={}) on worker `{}`",
                                     name,
-                                    &item,
+                                    item,
                                     worker.name()
                                 );
                             } else if self.table.is_some() {
@@ -226,7 +226,7 @@ impl Task {
                                 info!(
                                     "Task `{}` (item={}) on worker `{}` finished{} in {}",
                                     name,
-                                    &item,
+                                    item,
                                     worker.name(),
                                     attempts,
                                     show_duration(duration),

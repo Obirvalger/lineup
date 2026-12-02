@@ -52,7 +52,7 @@ impl FsVar {
 
     pub fn read(&self) -> Result<Value> {
         let s = fs::read_to_string(self.path())
-            .with_context(|| format!("reading fs var {}", &self.name))?;
+            .with_context(|| format!("reading fs var {}", self.name))?;
         Ok(serde_json::from_str(&s)?)
     }
 
@@ -60,7 +60,7 @@ impl FsVar {
         let dir = self.dir();
         if !dir.exists() {
             fs::create_dir_all(dir)
-                .with_context(|| format!("creating dirs for fs var {}", &self.name))?
+                .with_context(|| format!("creating dirs for fs var {}", self.name))?
         };
 
         Ok(())
@@ -70,6 +70,6 @@ impl FsVar {
         self.ensure_dir()?;
 
         fs::write(self.path(), value.to_string())
-            .with_context(|| format!("writing fs var {}", &self.name))
+            .with_context(|| format!("writing fs var {}", self.name))
     }
 }
