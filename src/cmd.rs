@@ -1,8 +1,9 @@
 use std::ffi::OsStr;
 use std::io::Write;
 use std::process::{Command, Output};
+use std::thread;
 
-use anyhow::Result;
+use anyhow::{Context, Result};
 
 use crate::error::Error;
 
@@ -79,11 +80,29 @@ impl Cmd {
         self.inner.stderr(std::process::Stdio::piped());
 
         let mut child = self.inner.spawn()?;
-        if let Some(stdin) = self.stdin {
-            child.stdin.as_mut().ok_or(Error::ChildStdin)?.write_all(stdin.as_bytes())?;
-        }
+        let program = self.inner.get_program();
 
-        Ok(CmdOut::new(child.wait_with_output()?))
+        let Some(stdin) = self.stdin else {
+            let output = child
+                .wait_with_output()
+                .with_context(|| format!("failed to collect output from {program:?}"))?;
+            return Ok(CmdOut::new(output));
+        };
+        let stdin_len = stdin.len();
+        let mut child_stdin = child.stdin.take().ok_or(Error::ChildStdin)?;
+
+        thread::scope(|scope| {
+            let writer = scope.spawn(move || child_stdin.write_all(stdin.as_bytes()));
+            let output = child.wait_with_output();
+            let written = writer.join().map_err(|_| Error::ChildStdin)?;
+
+            let output =
+                output.with_context(|| format!("failed to collect output from {program:?}"))?;
+            written.with_context(|| {
+                format!("failed to send {stdin_len} bytes to stdin of {program:?}")
+            })?;
+            Ok(CmdOut::new(output))
+        })
     }
 }
 
