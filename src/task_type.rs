@@ -705,10 +705,11 @@ impl TaskType {
                         continue;
                     }
 
+                    let entry_env = Env { history: &history, ..env.clone() };
                     let result =
-                        task.task.run(&task.name, &context, &env, worker).with_context(|| {
-                            format!("taskline: `{}`, number: `{}`", taskline_str, iter)
-                        })?;
+                        task.task.run(&task.name, &context, &entry_env, worker).with_context(
+                            || format!("taskline: `{}`, number: `{}`", taskline_str, iter),
+                        )?;
 
                     history.write(env.completed_tasks_file);
 
