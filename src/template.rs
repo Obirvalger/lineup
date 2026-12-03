@@ -402,6 +402,9 @@ fn host_cmd(args: &HashMap<String, Value>) -> tera::Result<Value> {
                 }
             }
 
+            if cmd.is_empty() {
+                return Err(wrap_error(Error::EmptyHostCmdArgs.into()));
+            }
             Cmd::from_args_str(&cmd)
         }
         _ => {

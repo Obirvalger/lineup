@@ -33,6 +33,8 @@ pub enum Error {
     CommandFailedSuccsessMatches(String),
     #[error("exec.args must contain a command")]
     EmptyExecArgs,
+    #[error("Function `host_cmd` requires a nonempty cmd array")]
+    EmptyHostCmdArgs,
     #[error("variables `{0}` are not set for taskline `{1}`")]
     EnsureAbsentVars(String, String),
     #[error("failed to setup incus volume `{0}`")]
