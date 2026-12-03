@@ -199,9 +199,9 @@ impl Task {
                         let mut res = self.task_type.run(&context, env, worker);
                         if let Some(try_) = &self.try_ {
                             let mut final_attempt = 1;
-                            for attempt in 1..=try_.attempts.get() {
-                                final_attempt = attempt;
+                            for attempt in 2..=try_.attempts.get() {
                                 if res.is_err() {
+                                    final_attempt = attempt;
                                     thread::sleep(try_.sleep);
                                     if let Some(cleanup) = &try_.cleanup
                                         && cleanup.task.run(&context, env, worker).is_err()
