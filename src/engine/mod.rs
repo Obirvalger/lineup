@@ -288,6 +288,9 @@ impl Engine {
         args: &[S],
         params: &CmdParams,
     ) -> Result<CmdOut> {
+        if args.is_empty() {
+            bail!(Error::EmptyExecArgs);
+        }
         let command = quote_args(args)?;
         let cmd = match self {
             Engine::Dbg(engine) => engine.exec_cmd(name, args),

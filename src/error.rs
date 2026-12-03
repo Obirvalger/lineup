@@ -31,6 +31,8 @@ pub enum Error {
     CommandFailedFailureMatches(String),
     #[error("command `{0}` failed: don't match success matches")]
     CommandFailedSuccsessMatches(String),
+    #[error("exec.args must contain a command")]
+    EmptyExecArgs,
     #[error("variables `{0}` are not set for taskline `{1}`")]
     EnsureAbsentVars(String, String),
     #[error("failed to setup incus volume `{0}`")]
