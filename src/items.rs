@@ -96,6 +96,9 @@ impl Items {
                 let start = seq.start.render(context, "list items start")?.to_usize("start")?;
                 let end = seq.end.render(context, "list items end")?.to_usize("end")?;
                 let step = seq.step.render(context, "list items step")?.to_usize("step")?;
+                if step == 0 {
+                    bail!(Error::ZeroItemsStep);
+                }
                 (start..end).step_by(step).map(|i| i.to_string()).collect::<Vec<String>>()
             }
             Items::Command(command) => {

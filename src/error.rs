@@ -85,6 +85,8 @@ pub enum Error {
     WrongValueType,
     #[error("variable `{0}` must be of type `{1}`")]
     WrongVarType(String, String),
+    #[error("items.step must be greater than zero")]
+    ZeroItemsStep,
 }
 
 impl Error {
