@@ -1,5 +1,4 @@
-use std::sync::Arc;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex};
 
 use anyhow::{Result, bail};
 use cmd_lib::run_fun;
@@ -14,7 +13,7 @@ pub struct EngineIncus {
     pub pool: String,
     pub copy: Option<String>,
     incus_bin: String,
-    is_setup: Arc<AtomicBool>,
+    is_setup: Arc<Mutex<bool>>,
 }
 
 impl EngineIncus {
@@ -30,7 +29,7 @@ impl EngineIncus {
             pool: manifest_engine_incus.pool,
             copy: manifest_engine_incus.copy,
             incus_bin,
-            is_setup: Arc::new(AtomicBool::new(false)),
+            is_setup: Arc::default(),
         })
     }
 
@@ -45,16 +44,16 @@ impl EngineIncus {
     }
 
     pub fn setup<S: AsRef<str>>(&self, volume: S) -> Result<()> {
-        if self
+        let volume = volume.as_ref();
+        let mut is_setup = self
             .is_setup
-            .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
-            .is_err()
-        {
+            .lock()
+            .map_err(|_| Error::IncusVolumeLockPoisoned(self.pool.clone(), volume.to_owned()))?;
+        if *is_setup {
             return Ok(());
         };
 
         let incus = &self.incus_bin;
-        let volume = volume.as_ref();
         let pool = &self.pool;
 
         if let Some(from) = &self.copy {
@@ -64,6 +63,7 @@ impl EngineIncus {
         }
 
         if self.exists(volume)? {
+            *is_setup = true;
             Ok(())
         } else {
             bail!(Error::FailSetupIncusVolume(volume.to_string()))

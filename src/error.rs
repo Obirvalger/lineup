@@ -35,6 +35,8 @@ pub enum Error {
     EnsureAbsentVars(String, String),
     #[error("failed to setup incus volume `{0}`")]
     FailSetupIncusVolume(String),
+    #[error("Incus volume lock poisoned for `{0}/{1}`")]
+    IncusVolumeLockPoisoned(String, String),
     #[error("get task's src `{0}` has no filename")]
     GetSrcFilename(PathBuf),
     #[error("trying to init manifest `{0}` that already exists")]
