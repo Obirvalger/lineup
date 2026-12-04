@@ -425,33 +425,33 @@ Run a taskset from a file. Field:
 Example of running a taskset from the file `./LM-ts.toml`:
 ```toml
 [taskset.setup]
-run-taskline.module = "./LM-ts.toml"
-run-taskline.worker = "all"
+run-taskset.module = "./LM-ts.toml"
+run-taskset.worker = "all"
 provide-workers = ["worker"]
 # If you have more than one worker, set this to run the taskset only once
 workers = ["worker"]
 ```
-See `provided-workers` in [taskset](#Taskset).
+See `provide-workers` in [taskset](#Taskset).
 
 Example of running a taskset from the file `./LM-ts.toml` with renaming a
 `main-worker` to a `taskset-worker`:
 ```toml
 [taskset.setup]
-run-taskline.module = "./LM-ts.toml"
-run-taskline.worker.maps = [
+run-taskset.module = "./LM-ts.toml"
+run-taskset.worker.maps = [
     ["main-worker", "taskset-worker"]
 ]
 provide-workers = ["main-worker"]
 # If you have more than one worker, set this to run the taskset only once
 workers = ["main-worker"]
 ```
-See `provided-workers` in [taskset](#Taskset).
+See `provide-workers` in [taskset](#Taskset).
 
 ### RunTaskset task worker
 It describes workers passed to the `run-taskset` task. Variants:
 * `all` - Pass all workers;
 * `names` - Pass workers with names in `names`;
-* `map` - Pass renamed according to the `map` workers.
+* `maps` - Pass renamed according to the `maps` workers.
 
 ## Shell task
 Consists of a `command` string with a shell command and
