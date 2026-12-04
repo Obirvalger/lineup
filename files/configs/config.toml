@@ -4,7 +4,7 @@ log-level = "Info"
 # Control installation of embedded modules
 install-embedded-modules = true
 
-# Cleanup after successefully run all tasks
+# Cleanup after successfully run all tasks
 cleanup = true
 
 

@@ -53,7 +53,7 @@ pub struct Cli {
         alias = "no-clean",
         group = "cleanup-grp",
         required = false,
-        help = "Do not cleanup after successefully run all tasks"
+        help = "Do not cleanup after successfully run all tasks"
     )]
     pub no_cleanup: bool,
 
@@ -70,7 +70,7 @@ pub struct Cli {
         alias = "clean",
         group = "cleanup-grp",
         required = false,
-        help = "Cleanup after successefully run all tasks"
+        help = "Cleanup after successfully run all tasks"
     )]
     pub cleanup: bool,
 
@@ -85,7 +85,7 @@ pub struct Cli {
         required = false,
         num_args = 1,
         value_name = "DIR",
-        help = "Store fs vars in the dir insted of a tmpdir"
+        help = "Store fs vars in the dir instead of a tmpdir"
     )]
     pub fs_var_dir: Option<PathBuf>,
 
@@ -103,7 +103,7 @@ pub struct Cli {
         required = false,
         num_args = 1..,
         value_name = "NAME[=VALUE]",
-        help = "Skip runnig every taskline with this name (return json encoded value if set)"
+        help = "Skip running every taskline with this name (return json encoded value if set)"
     )]
     pub taskline_skip: Vec<String>,
 

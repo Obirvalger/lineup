@@ -73,6 +73,6 @@ workers = ["vml-user"]
 [taskset.version]
 requires = ["test-rootless", "test"]
 shell.command = "nerdctl -v"
-# Show stdout of runnig command, log as trace by default
+# Show stdout of running command, log as trace by default
 shell.stdout = { print = true }
 workers = ["vml-user"]
